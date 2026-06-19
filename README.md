@@ -1,4 +1,4 @@
-# Gesture Meme Matcher 🎭
+# Gesture Meme 🙈
 
 Yüz ve el hareketlerini gerçek zamanlı tanıyıp eşleşen meme'i gösteren Python projesi.
 
