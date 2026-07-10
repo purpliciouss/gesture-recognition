@@ -77,3 +77,4 @@ project/
 - **Recognition is too slow:** Decrease the `CONFIRM_MIN` value in `main.py`.
 - **Incorrect predictions:** Increase `SAMPLES_PER_POSE` and collect more training data.
 - **Add a new pose:** Add it to the `POSES` list in `collect_data.py`, update `POSE_CONFIG` in `main.py`, then retrain the model.
+- **For a better result:**  If capturing 200–300 shots does not yield sufficient results, try again by increasing the number of photos to create a new dataset; in some cases, the system may fail to make distinctions with a 200-photo dataset, making it necessary to increase the count.
