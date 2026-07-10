@@ -1,43 +1,49 @@
 # Gesture Meme 🙈
 
-Yüz ve el hareketlerini gerçek zamanlı tanıyıp eşleşen meme'i gösteren Python projesi.
+A Python project that recognizes facial expressions and hand gestures in real time and displays the matching meme image.
 
-## Kurulum
+## Installation
 
 ```bash
 pip install mediapipe opencv-python pandas scikit-learn
 ```
 
-## Kullanım — 3 adım
+## Usage — 3 Steps
 
-### 1. Veri Topla
+### 1. Collect Data
+
 ```bash
 python collect_data.py
 ```
-- Her poz için kameranın karşısına geç
-- Geri sayım biter bitmez pozu yap, sabit tut
-- Her poz için 200 örnek toplanır → `dataset.csv` oluşur
 
-**Pozlar:** thinking, neutral, happy, sticking_tongue, scared, flirty, confused
+- Stand in front of the camera for each pose.
+- Once the countdown ends, perform the pose and hold it still.
+- 200-300 samples are collected for each pose, creating `dataset.csv`.
 
-### 2. Modeli Eğit
+**Available Poses:** `thinking`, `neutral`, `happy`, `sticking_tongue`, `scared`, `flirty`, `confused`
+
+### 2. Train the Model
+
 ```bash
 python train_model.py
 ```
-- `dataset.csv` okunur, k-NN modeli eğitilir
-- Test doğruluğu ekrana yazdırılır
-- `model.pkl` oluşur
 
-### 3. Çalıştır
+- Reads `dataset.csv` and trains a k-NN classifier.
+- Prints the test accuracy.
+- Saves the trained model as `model.pkl`.
+
+### 3. Run the Application
+
 ```bash
 python main.py
 ```
-- Kamera açılır, gerçek zamanlı poz tahmini başlar
-- Çıkmak için `q`
 
-## Meme Fotoğrafları
+- Opens the webcam and starts real-time pose recognition.
+- Press `q` to quit.
 
-`memes/` klasörü oluştur ve içine şu isimlerle fotoğraf koy:
+## Meme Images
+
+Create a `memes/` folder and add your meme images using the following filenames:
 
 ```
 memes/
@@ -50,24 +56,24 @@ memes/
 └── confused.jpg
 ```
 
-JPG, PNG veya WEBP formatı desteklenir.
+JPG, PNG, and WEBP image formats are supported.
 
-## Klasör Yapısı
+## Project Structure
 
 ```
-proje/
+project/
 ├── collect_data.py
 ├── train_model.py
 ├── main.py
-├── dataset.csv        ← veri toplandıktan sonra oluşur
-├── model.pkl          ← eğitimden sonra oluşur
+├── dataset.csv        ← Created after data collection
+├── model.pkl          ← Created after training
 └── memes/
     └── *.jpg
 ```
 
-## İpuçları
+## Tips
 
-- **Daha iyi doğruluk için:** Her poz için farklı ışık koşullarında, farklı açılardan veri topla
-- **Yavaş tanıma:** `CONFIRM_MIN` değerini düşür (main.py içinde)
-- **Yanlış tanıma:** `SAMPLES_PER_POSE` değerini artır, daha fazla veri topla
-- **Yeni poz eklemek:** `collect_data.py` içindeki `POSES` listesine ekle, `main.py`'deki `POSE_CONFIG`'a da ekle, tekrar eğit
+- **For better accuracy:** Collect data under different lighting conditions and from multiple camera angles for each pose.
+- **Recognition is too slow:** Decrease the `CONFIRM_MIN` value in `main.py`.
+- **Incorrect predictions:** Increase `SAMPLES_PER_POSE` and collect more training data.
+- **Add a new pose:** Add it to the `POSES` list in `collect_data.py`, update `POSE_CONFIG` in `main.py`, then retrain the model.
